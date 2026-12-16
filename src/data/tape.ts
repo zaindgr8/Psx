@@ -7,8 +7,9 @@
 // 2026 are web-only (no NCCPL file in Drive yet; see
 // fipi-lipi-uin-2026-12-11.md). FIPI/LIPI + KseAlert UIN for 14 Dec
 // 2026 are also web-only (FinHisaab + KseAlert; SmartMoney still on
-// 11 Dec; see fipi-lipi-uin-2026-12-14.md) — the NCCPL series still
-// ends 10 Dec.
+// 11 Dec; see fipi-lipi-uin-2026-12-14.md). FIPI/LIPI + KseAlert UIN
+// for 15 Dec 2026 are web-only too (all four sources on 15 Dec;
+// see fipi-lipi-uin-2026-12-15.md) — the NCCPL series still ends 10 Dec.
 // Sources:
 //   ~/workspace/trading/uin-ndm-series-2026-11-13-12-02.md
 //     (NCCPL UIN Settlement summaries + NDM off-market files, via BMA Research;
@@ -298,7 +299,24 @@ export const UIN_KSEALERT_14DEC: { symbol: string; uinPct: number }[] = [
   { symbol: "PSO", uinPct: 42.46 },
 ];
 
-/** Daily FIPI net flow (USD mn), 13 Nov – 14 Dec 2026 (11 and 14 Dec web-only, after TAPE_DATES).
+/** KseAlert — 15 Dec 2026 UIN % (top-30-by-value only). No 11, 14 or
+ *  15 Dec NCCPL file in the Drive folder yet, so no same-day
+ *  verification; KseAlert matched NCCPL within 0.5pp on 2, 3, 8, 9
+ *  and 10 Dec. Only FFC and HUBC of the system names printed in the
+ *  top 30 (plus CNERGY and KEL). Provisional MA4 (10 Dec NCCPL +
+ *  11, 14, 15 Dec KseAlert): FFC 68.8, HUBC 72.8 — both stay above
+ *  the 65% gate provisionally. Outside the 30 tickers: ENGROH
+ *  81.23% (PKR 371.22M delivered, heaviest value), EFERT 69.83%,
+ *  BAHL 87.94%, HALEON 98.54%, KOHC 85.99%, BAPL 57.42% on
+ *  83.50M shares, HBL 48.07%. Source: KseAlert, 15 Dec 2026. */
+export const UIN_KSEALERT_15DEC: { symbol: string; uinPct: number }[] = [
+  { symbol: "KEL", uinPct: 77.92 },
+  { symbol: "FFC", uinPct: 69.52 },
+  { symbol: "CNERGY", uinPct: 63.97 },
+  { symbol: "HUBC", uinPct: 61.98 },
+];
+
+/** Daily FIPI net flow (USD mn), 13 Nov – 15 Dec 2026 (11, 14 and 15 Dec web-only, after TAPE_DATES).
  *  Source: BMA Capital daily investor-flow tables (NCCPL data),
  *  via ~/workspace/trading/images-audio-synthesis-2026-12-02.md; 3 Dec from
  *  KseAlert (+$1,567,977) — FinHisaab prints +$1.54M, SmartMoney +$1.57M;
@@ -309,7 +327,8 @@ export const UIN_KSEALERT_14DEC: { symbol: string; uinPct: number }[] = [
  *  BMA image +$0.13M; 10 Dec from KseAlert (+$2,312,012) — FinHisaab +$2.28M,
  *  SmartMoney +$2.31M, BMA image +$2.31M; 11 Dec from KseAlert
  *  (+$70,214) — FinHisaab +$0.07M, SmartMoney +$0.07M; 14 Dec from
- *  KseAlert (+$366,806) — FinHisaab +$0.36M, SmartMoney still on 11 Dec.
+ *  KseAlert (+$366,806) — FinHisaab +$0.36M, SmartMoney still on 11 Dec;
+ *  15 Dec from KseAlert (−$1,608,035) — FinHisaab −$1.60M, SmartMoney −$1.61M.
  *  Positive = net foreign buying that day. */
 export const FIPI_DAILY: { date: string; netUsdMn: number }[] = [
   { date: "13 Nov 2026", netUsdMn: 0.65 },
@@ -334,15 +353,17 @@ export const FIPI_DAILY: { date: string; netUsdMn: number }[] = [
   { date: "10 Dec 2026", netUsdMn: 2.31 },
   { date: "11 Dec 2026", netUsdMn: 0.07 },
   { date: "14 Dec 2026", netUsdMn: 0.37 },
+  { date: "15 Dec 2026", netUsdMn: -1.61 },
 ];
 
-/** Cumulative FIPI flows as reported by FinHisaab (NCCPL), 14 Dec 2026.
- *  The 14 Dec daily print is KseAlert's: +$366,806 (FinHisaab +$0.36M).
- *  WTD (14 Dec) +$0.36M, MTD +$4.07M, FYTD −$68.92M as reported; MTD
- *  and FYTD each sit $0.01M off the daily sum. Cumulatives are quoted
- *  as reported. */
+/** Cumulative FIPI flows as reported by FinHisaab (NCCPL), 15 Dec 2026.
+ *  The 15 Dec daily print is KseAlert's: −$1,608,035 (FinHisaab
+ *  −$1.60M, SmartMoney −$1.61M). WTD (14–15 Dec) −$1.23M, MTD
+ *  +$2.48M, FYTD −$70.50M as reported; MTD and FYTD sit $0.01–0.02M
+ *  off the daily sum. Cumulatives are quoted as reported. */
 export const FIPI_CUMULATIVE = {
-  source: "FinHisaab / NCCPL, 14 Dec 2026",
+  source: "FinHisaab / NCCPL, 15 Dec 2026",
+  day15Dec: "−$1.61M (KseAlert: −$1,608,035; FinHisaab: −$1.60M)",
   day14Dec: "+$0.37M (KseAlert: +$366,806; FinHisaab: +$0.36M)",
   day11Dec: "+$0.07M (KseAlert: +$70,214; FinHisaab: +$0.07M)",
   day10Dec: "+$2.31M (KseAlert: +$2,312,012; FinHisaab: +$2.28M)",
@@ -354,9 +375,9 @@ export const FIPI_CUMULATIVE = {
   day2Dec: "+$0.45M (KseAlert: +$461,436)",
   dec1: "−$0.54M",
   nov30: "−$4.09M",
-  wtd7Dec: "+$0.36M",
-  mtd1To8Dec: "+$4.07M",
-  fytd1JulTo8Dec: "−$68.92M",
+  wtd7Dec: "−$1.23M",
+  mtd1To8Dec: "+$2.48M",
+  fytd1JulTo8Dec: "−$70.50M",
 };
 
 /** Longer cumulative context — AKD Securities flows sheet, 27 Nov 2026
@@ -517,4 +538,6 @@ export const TAPE_NOTES: string[] = [
   "11 Dec KseAlert UIN % (top-30-by-value only, provisional until the NCCPL file lands): MARI 79.94%, MEBL 79.53%, SAZEW 78.74%, HUBC 71.61%, OGDC 68.11%, FFC 64.48%, PSO 54.21%, LUCK 49.26% (down from 76% NCCPL on 10 Dec). Provisional MA4 (8, 9, 10 Dec NCCPL + 11 Dec KseAlert): OGDC 66.8 back above the 65% scanner gate, LUCK 63.8 back below it one day after passing, SAZEW 67.2, MEBL 82.6, HUBC 75.9, MARI 75.2, FFC 70.1, PSO 58.1. Official MA4 stays on 10 Dec NCCPL data; no verdict changed on a proxy print. Outside the 30: BAHL 95.32%, SGF 93.53%, EFERT 89.65%, UBL 62.00% (PKR 2.88B delivered, heaviest value). Source: KseAlert, 11 Dec 2026.",
   "14 Dec 2026 (web sources — no NCCPL file in the Drive folder yet; SmartMoney still on 11 Dec): FIPI +$0.37M (KseAlert +$366,806; FinHisaab +$0.36M) — a fourth straight foreign net-buying day (~+$2.9M over 9–14 Dec), on total market volume down to $73.49M from $90.86M. Overseas Pakistanis +$2.04M vs Foreign Corps −$1.67M; foreign buying in Other sectors (+$1.46M) and Power (+$0.81M, second day), foreign selling in E&P (−$0.85M) and Cement (−$0.50M). Individuals turned net sellers (−$1.37M) after six straight buying days; Banks/DFIs sold a fourth straight day but easing (−$1.14M after −$4.03M); mutual funds back to selling (−$0.54M); Other Orgs absorbed it (+$2.35M). WTD +$0.36M, MTD +$4.07M, FYTD −$68.92M as reported. No SmartMoney 14 Dec print yet, so no debt-column split to verify. Per the system's rules (10–30 day cumulative) four buying days driven by Overseas Pakistanis against Foreign Corps selling is still not an accumulation signal. Sources: FinHisaab + KseAlert, 14 Dec 2026.",
   "14 Dec KseAlert UIN % (top-30-by-value only, provisional until the NCCPL file lands): PIBTL 88.77%, MEBL 76.39%, HUBC 71.72%, SAZEW 70.30%, LUCK 70.24%, FFC 67.20%, MARI 65.59%, OGDC 64.71%, PSO 42.46%. Provisional MA4 (9, 10 Dec NCCPL + 11, 14 Dec KseAlert): MEBL 81.0, HUBC 74.8, MARI 71.6, SAZEW 70.3, FFC 69.7, OGDC 66.0 (stays above the 65% scanner gate), LUCK 65.6 (back above it after 63.8 on 11 Dec), PSO 52.4. Official MA4 stays on 10 Dec NCCPL data; no verdict changed on proxy prints. Outside the 30: DSIL 97.30%, MCB 95.31%, BAPL 91.08%, UBL 57.63% (PKR 1.40B delivered, heaviest value), MLCF 39.78%. Source: KseAlert, 14 Dec 2026.",
+  "15 Dec 2026 (web sources — no NCCPL file in the Drive folder yet; all four sources on 15 Dec, SmartMoney caught up): FIPI −$1.61M (KseAlert −$1,608,035; FinHisaab −$1.60M; SmartMoney −$1.61M) — the four-day foreign buying streak ended, and one selling day wiped out over half of it (~+$2.9M over 9–14 Dec, ~+$1.3M net over 9–15 Dec), on total market volume down again to $63.67M from $73.49M. Foreign Corps −$1.82M; Overseas Pakistanis faded to +$0.21M from +$2.04M. Foreign selling in Other sectors (−$0.94M), E&P (−$0.41M) and Power (−$0.21M, reversing two buying days); only Tech (+$0.07M) and Cement (+$0.04M) bought. Mutual funds absorbed it (+$3.53M equity) while Companies sold (−$1.54M), Banks/DFIs sold a fifth straight day but easing (−$0.47M) and individuals sold a second day (−$0.22M). Debt column (SmartMoney): Mutual Funds −$31.92M vs Banks/DFI +$30.00M — a large debt rotation sitting outside the equity nets. WTD −$1.23M, MTD +$2.48M, FYTD −$70.50M as reported. Per the system's rules (10–30 day cumulative) this confirms the four buying days were not an accumulation signal. Sources: FinHisaab + KseAlert + SmartMoney, 15 Dec 2026.",
+  "15 Dec KseAlert UIN % (top-30-by-value only, provisional until the NCCPL file lands): only FFC 69.52% and HUBC 61.98% of the system names printed, plus CNERGY 63.97% and KEL 77.92% (Strict Avoid — high delivery is not a buy). Provisional MA4 (10 Dec NCCPL + 11, 14, 15 Dec KseAlert): FFC 68.8, HUBC 72.8 — both stay above the 65% scanner gate provisionally; no like-for-like MA4 for the other names without a 15 Dec print. Official MA4 stays on 10 Dec NCCPL data; no verdict changed on proxy prints. Outside the 30: ENGROH 81.23% (PKR 371.22M delivered, heaviest value), EFERT 69.83%, BAHL 87.94%, HALEON 98.54%, KOHC 85.99%, BAPL 57.42% on 83.50M shares, HBL 48.07%. Source: KseAlert, 15 Dec 2026.",
 ];
