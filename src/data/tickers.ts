@@ -110,7 +110,7 @@ export const TICKERS: Ticker[] = [
     risks: ["Global tech spending slowdown", "PKR stabilisation reduces translation gains", "Systems West: 74.7% held by Visionet shareholders (NCI), regulatory approvals pending"],
     valuationMetric: "PEG ratio (< 1.2x)",
     entryIdea: "Growth anchor. Accumulate when global tech spending slows or rupee stabilises temporarily.",
-    analystNote: "AKD reiterates BUY (7 Dec 2026 briefing takeaways) on IT exports, margin optimisation and MENA presence. Broker view only — verdict and the 65% UIN MA4 gate still govern; MA4 68.8 on 17 Dec (official NCCPL, 14–17 Dec) now passes the gate after 61.2 on 10 Dec.",
+    analystNote: "AKD reiterates BUY (7 Dec 2026 briefing takeaways) on IT exports, margin optimisation and MENA presence. Broker view only — verdict and the 65% UIN MA4 gate still govern; MA4 68.8 on 17 Dec (official NCCPL, 14–17 Dec) passed the gate after 61.2 on 10 Dec; 18 Dec update: MA4 65.2 (15–18 Dec) — marginal pass.",
     killSwitch: cleanKill,
   },
   {
@@ -205,7 +205,7 @@ export const TICKERS: Ticker[] = [
     risks: ["Auto policy changes", "Momentum reverses fast — cyclical, not core"],
     valuationMetric: "Forward P/E & order backlog",
     entryIdea: "Momentum / growth cyclical. Trade with auto policy and hybrid vehicle adoption.",
-    analystNote: "BMA detailed report 16 Dec 2026: BUY maintained, Dec-27 TP PKR 1,957 vs PKR 1,259.5 on 15 Dec (+55%, FY27F yield 4.2%); FY27F EPS PKR 263.9 (−32% YoY, earnings bottom), 4.8x FY27F P/E, net cash PKR 10.2bn. Hybrid sales tax reverted 8.5% → 25% after AIDEP lapsed 30 Jun; Auto Policy 2026–31 unveiled Nov, not yet notified (proposes 9% PHEV / 6% REEV / 1% BEV). SAZEW did not disclose Oct–Nov sales (BMA auto flashnote, 14 Dec). Broker view only — verdict stays Trade; UIN MA4 66.5 on 17 Dec (official NCCPL).",
+    analystNote: "BMA detailed report 16 Dec 2026: BUY maintained, Dec-27 TP PKR 1,957 vs PKR 1,259.5 on 15 Dec (+55%, FY27F yield 4.2%); FY27F EPS PKR 263.9 (−32% YoY, earnings bottom), 4.8x FY27F P/E, net cash PKR 10.2bn. Hybrid sales tax reverted 8.5% → 25% after AIDEP lapsed 30 Jun; Auto Policy 2026–31 unveiled Nov, not yet notified (proposes 9% PHEV / 6% REEV / 1% BEV). SAZEW did not disclose Oct–Nov sales (BMA auto flashnote, 14 Dec). Broker view only — verdict stays Trade; UIN MA4 66.5 on 17 Dec (official NCCPL), 62.5 on 18 Dec — below the 65% gate.",
     killSwitch: cleanKill,
   },
   {
@@ -236,7 +236,7 @@ export const TICKERS: Ticker[] = [
     valuationMetric: "EV / sales or P/B (turnaround — P/E misleading)",
     entryIdea: "Accumulate on pullbacks. Solid long-term fundamental asset.",
     analystNote:
-      "Positive flag — NOT a verdict change: most frequent tactical BUY name in AKD's 2026 dailies (BUY calls on 6 and 30 Jan; 2, 13, 16, 17, 18, 19 and 20 Feb; 18 May; 12 Jun), and JS Global names PIBTL as the Reko Diq port handler (port handling awarded to PIBTL; Reko Diq beneficiary). Also a top weekly laggard, −2.9% WoW (AKD weekly, 30 Nov 2026), and UIN settlement fell 91% → 56% → 49% → 61% across 30 Nov–3 Dec, then 53% → 58% → 62% → 54% across 7/8/9/10 Dec (MA4 56.8, below the 65% scanner gate). AHL names PIBTL an alpha stock in Strategy 2027 (8 Dec): Reko Diq gateway, RDMC ~USD 140mn dedicated infrastructure, PKR 419mn advance received. Update 17 Dec (official NCCPL): UIN 89% / 93% / 46% / 54% across 14–17 Dec, MA4 70.5 — now above the 65% gate, but the swings are violent and score 62 keeps satellite rules in force; NDM printed PKR 96.0M on 14 Dec and PKR 97.5M on 15 Dec (negotiated, not demand). The folder gives no fundamental rating — do not upgrade on this alone.",
+      "Positive flag — NOT a verdict change: most frequent tactical BUY name in AKD's 2026 dailies (BUY calls on 6 and 30 Jan; 2, 13, 16, 17, 18, 19 and 20 Feb; 18 May; 12 Jun), and JS Global names PIBTL as the Reko Diq port handler (port handling awarded to PIBTL; Reko Diq beneficiary). Also a top weekly laggard, −2.9% WoW (AKD weekly, 30 Nov 2026), and UIN settlement fell 91% → 56% → 49% → 61% across 30 Nov–3 Dec, then 53% → 58% → 62% → 54% across 7/8/9/10 Dec (MA4 56.8, below the 65% scanner gate). AHL names PIBTL an alpha stock in Strategy 2027 (8 Dec): Reko Diq gateway, RDMC ~USD 140mn dedicated infrastructure, PKR 419mn advance received. Update 17 Dec (official NCCPL): UIN 89% / 93% / 46% / 54% across 14–17 Dec, MA4 70.5 — now above the 65% gate, but the swings are violent and score 62 keeps satellite rules in force; NDM printed PKR 96.0M on 14 Dec and PKR 97.5M on 15 Dec (negotiated, not demand). 18 Dec update (official NCCPL): UIN 49%, MA4 60.5 — back below the 65% gate. The folder gives no fundamental rating — do not upgrade on this alone.",
     killSwitch: [
       kill("Auditor opinion", "pass", "No adverse opinion noted in the system notes."),
       kill("Interest coverage / debt", "watch", "High historical debt — watch ICR against the 1.5x reject line."),
