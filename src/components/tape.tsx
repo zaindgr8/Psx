@@ -24,6 +24,7 @@ import {
   UIN_KSEALERT_16DEC,
   UIN_KSEALERT_17DEC,
   UIN_KSEALERT_18DEC,
+  UIN_KSEALERT_21DEC,
   uinLatest,
 } from "@/data/tape";
 import { VerdictPill } from "./shared";
@@ -400,12 +401,41 @@ export function TapeSection() {
         </table>
       </div>
 
-      <h4 className="mt-5 font-medium">FIPI / LIPI — foreign flows, 13 Nov–18 Dec 2026</h4>
+      <h4 className="mt-5 font-medium">KseAlert — 21 Dec 2026 UIN % (top-30-by-value only, provisional)</h4>
+      <p className="text-xs text-zinc-500">
+        Web-only: no 21 Dec NCCPL file in Drive yet (checked 22 Dec), so this table is provisional — KseAlert matched
+        NCCPL within 0.5pp on ten verified days to 18 Dec. Market settlement 58.5% by volume (237.81M of 406.25M
+        shares), 92.0% by value (PKR 62.32B of 67.73B), 514 symbols. Provisional MA4 (16–18 Dec NCCPL + 21 Dec
+        KseAlert): MEBL 80.0, FFC 75.7, HUBC 68.0 and LUCK 66.0 back above the 65% gate, OGDC 65.3 marginal pass,
+        MARI 62.6, SAZEW 61.1, NML 60.7 below. Official MA4 stays on 18 Dec NCCPL; no verdict changed on proxy prints.
+      </p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-sm">
+          <thead>
+            <tr className="border-b text-left text-xs text-zinc-500">
+              <th className="py-2 pr-2">Ticker</th>
+              <th className="py-2 pr-2">KseAlert 21 Dec UIN %</th>
+              <th className="py-2">KseAlert 18 Dec UIN %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {UIN_KSEALERT_21DEC.map((k) => (
+              <tr key={k.symbol} className="border-b border-stone-100">
+                <td className="py-1.5 pr-2 font-semibold">{k.symbol}</td>
+                <td className="py-1.5 pr-2">{k.uinPct}%</td>
+                <td className="py-1.5">{UIN_KSEALERT_18DEC.find((x) => x.symbol === k.symbol)?.uinPct ?? "— (no 18 Dec print)"}{UIN_KSEALERT_18DEC.find((x) => x.symbol === k.symbol) ? "%" : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h4 className="mt-5 font-medium">FIPI / LIPI — foreign flows, 13 Nov–21 Dec 2026</h4>
       <p className="text-xs text-zinc-500">
         Daily FIPI net (USD mn) from the BMA Capital daily investor-flow tables (NCCPL data) to 2 Dec; 3 Dec from
         KseAlert (+$1,567,977 — FinHisaab +$1.54M); 4 Dec from KseAlert (+$2,310,414 — FinHisaab +$2.27M);
         7 Dec from KseAlert (−$1,585,615 — FinHisaab −$1.56M);
-        8 Dec from KseAlert (−$964,961 — FinHisaab −$0.96M); 9 Dec from KseAlert (+$129,547 — FinHisaab +$0.13M); 10 Dec from KseAlert (+$2,312,012 — FinHisaab +$2.28M); 11 Dec from KseAlert (+$70,214 — FinHisaab +$0.07M); 14 Dec from KseAlert (+$366,806 — FinHisaab +$0.36M); 15 Dec from KseAlert (−$1,608,035 — FinHisaab −$1.60M, SmartMoney −$1.61M); 16 Dec from KseAlert (−$218,360 — FinHisaab −$0.22M, SmartMoney −$0.22M); 17 Dec from KseAlert (+$251,527 — FinHisaab +$0.24M, SmartMoney +$0.24M, BMA image +$0.25M); 18 Dec from KseAlert (−$168,907 — FinHisaab −$0.17M, SmartMoney −$0.17M, BMA image −$0.17M).
+        8 Dec from KseAlert (−$964,961 — FinHisaab −$0.96M); 9 Dec from KseAlert (+$129,547 — FinHisaab +$0.13M); 10 Dec from KseAlert (+$2,312,012 — FinHisaab +$2.28M); 11 Dec from KseAlert (+$70,214 — FinHisaab +$0.07M); 14 Dec from KseAlert (+$366,806 — FinHisaab +$0.36M); 15 Dec from KseAlert (−$1,608,035 — FinHisaab −$1.60M, SmartMoney −$1.61M); 16 Dec from KseAlert (−$218,360 — FinHisaab −$0.22M, SmartMoney −$0.22M); 17 Dec from KseAlert (+$251,527 — FinHisaab +$0.24M, SmartMoney +$0.24M, BMA image +$0.25M); 18 Dec from KseAlert (−$168,907 — FinHisaab −$0.17M, SmartMoney −$0.17M, BMA image −$0.17M); 21 Dec from KseAlert (−$443,980 — FinHisaab −$0.44M, SmartMoney −$0.44M, web-only).
         Positive = net foreign buying that day. Cumulative figures:{" "}
         {FIPI_CUMULATIVE.source}.
       </p>
@@ -432,12 +462,12 @@ export function TapeSection() {
       <div className="mt-2 rounded-xl border border-zinc-200 p-3 text-sm">
         <p className="font-semibold">Cumulative FIPI — {FIPI_CUMULATIVE.source}</p>
         <p className="mt-1">
-          18 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day18Dec}</span> · 17 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day17Dec}</span> · 16 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day16Dec}</span> · 15 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day15Dec}</span> · 14 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day14Dec}</span> · 11 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day11Dec}</span> · 10 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day10Dec}</span> · 9 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day9Dec}</span> · 8 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day8Dec}</span> · 7 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day7Dec}</span> · 4 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day4Dec}</span> · 3 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day3Dec}</span> · 2 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day2Dec}</span> · 1 Dec: <span className="font-medium">{FIPI_CUMULATIVE.dec1}</span> · 30 Nov:{" "}
+          21 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day21Dec}</span> · 18 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day18Dec}</span> · 17 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day17Dec}</span> · 16 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day16Dec}</span> · 15 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day15Dec}</span> · 14 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day14Dec}</span> · 11 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day11Dec}</span> · 10 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day10Dec}</span> · 9 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day9Dec}</span> · 8 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day8Dec}</span> · 7 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day7Dec}</span> · 4 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day4Dec}</span> · 3 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day3Dec}</span> · 2 Dec: <span className="font-medium">{FIPI_CUMULATIVE.day2Dec}</span> · 1 Dec: <span className="font-medium">{FIPI_CUMULATIVE.dec1}</span> · 30 Nov:{" "}
           <span className="font-medium">{FIPI_CUMULATIVE.nov30}</span>
         </p>
         <p className="mt-1">
-          WTD (14–18 Dec): <span className="font-medium">{FIPI_CUMULATIVE.wtd7Dec}</span> · MTD (1–18 Dec):{" "}
-          <span className="font-medium">{FIPI_CUMULATIVE.mtd1To8Dec}</span> · FYTD (1 Jul–18 Dec):{" "}
+          WTD (21 Dec): <span className="font-medium">{FIPI_CUMULATIVE.wtd7Dec}</span> · MTD (1–21 Dec):{" "}
+          <span className="font-medium">{FIPI_CUMULATIVE.mtd1To8Dec}</span> · FYTD (1 Jul–21 Dec):{" "}
           <span className="font-medium">{FIPI_CUMULATIVE.fytd1JulTo8Dec}</span>
         </p>
         <p className="mt-1 text-xs text-zinc-600">{FIPI_CUMULATIVE_27NOV.note} Source: {FIPI_CUMULATIVE_27NOV.source} — FIPI CYTD {FIPI_CUMULATIVE_27NOV.cytd}, MTD {FIPI_CUMULATIVE_27NOV.mtdNov}.</p>
@@ -464,7 +494,7 @@ export function TapeSection() {
       </ul>
       <p className="mt-3 text-xs text-zinc-500">
         The system wants a 3–4 day UIN moving average and 10–30 day cumulative FIPI/LIPI flows. The MA4 is now live in
-        this build (as of 18 Dec 2026, official NCCPL files); the daily Drive ingest keeps it current. All figures are labelled with their source and date; nothing here is real-time.
+        this build (official NCCPL files to 18 Dec 2026, provisional KseAlert 21 Dec); the daily Drive ingest keeps it current. All figures are labelled with their source and date; nothing here is real-time.
       </p>
     </div>
   );
