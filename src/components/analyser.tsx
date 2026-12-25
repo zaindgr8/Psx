@@ -167,7 +167,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
         </div>
       ) : (
         <p className="mt-1 text-sm text-zinc-500">
-          Live quote unavailable — last known: see tape snapshot (UIN 13 Nov–22 Dec 2026). No price invented.
+          Live quote unavailable — last known: see tape snapshot (UIN 13 Nov–24 Dec 2026). No price invented.
         </p>
       )}
     </div>
@@ -349,7 +349,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
                     <span className="font-medium">{uin.chg >= 0 ? "+" : ""}{uin.chg}pp</span>
                   </p>
                   <p className="mt-1 text-xs text-zinc-500">
-                    NCCPL daily files, 13 Nov–22 Dec 2026. Judge the 3–4 day average, not one day. Not live — published ~5 PM daily.
+                    NCCPL daily files, 13 Nov–24 Dec 2026. Judge the 3–4 day average, not one day. Not live — published ~5 PM daily.
                   </p>
                 </div>
               )}
