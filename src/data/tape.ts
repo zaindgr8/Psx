@@ -1,6 +1,6 @@
 // PSX Copilot — real NCCPL tape data, 13 Nov – 24 Dec 2026 (30 trading days);
-// FIPI/LIPI extended to 28 Dec 2026 (FinHisaab only — KseAlert/SmartMoney/UIN
-// still on 24 Dec at 29 Dec check; no 28 Dec NCCPL file in Drive yet).
+// FIPI/LIPI extended to 29 Dec 2026 (FinHisaab + KseAlert; SmartMoney still
+// on 24 Dec at 30 Dec check; KseAlert UIN on 29 Dec, no NCCPL file in Drive).
 // 23/24 Dec NCCPL UIN + NDM files, BMA FIPI/LIPI images, closing rates and
 // BMA/AKD/AHL Strategy 2027 reports landed in Drive 24 Dec (read 25 Dec);
 // see fipi-lipi-uin-2026-12-24.md. Official MA4 (21-24 Dec): LUCK 68.5
@@ -550,7 +550,7 @@ export const UIN_KSEALERT_23DEC: { symbol: string; uinPct: number }[] = [
   { symbol: "FCCL", uinPct: 55.09 },
 ];
 
-/** Daily FIPI net flow (USD mn), 13 Nov – 28 Dec 2026 (28 Dec FinHisaab only).
+/** Daily FIPI net flow (USD mn), 13 Nov – 29 Dec 2026 (29 Dec KseAlert headline incl. debt; equity-only −$0.03M FinHisaab).
  *  Source: BMA Capital daily investor-flow tables (NCCPL data),
  *  via ~/workspace/trading/images-audio-synthesis-2026-12-02.md; 3 Dec from
  *  KseAlert (+$1,567,977) — FinHisaab prints +$1.54M, SmartMoney +$1.57M;
@@ -597,6 +597,7 @@ export const FIPI_DAILY: { date: string; netUsdMn: number }[] = [
   { date: "23 Dec 2026", netUsdMn: -1.32 },
   { date: "24 Dec 2026", netUsdMn: 0.96 },
   { date: "28 Dec 2026", netUsdMn: 0.39 },
+  { date: "29 Dec 2026", netUsdMn: -0.05 },
 ];
 
 /** Cumulative FIPI flows as reported by FinHisaab (NCCPL), 16 Dec 2026.
@@ -605,8 +606,9 @@ export const FIPI_DAILY: { date: string; netUsdMn: number }[] = [
  *  +$2.26M, FYTD −$70.73M as reported. Cumulatives are quoted as
  *  reported. */
 export const FIPI_CUMULATIVE = {
-  source: "FinHisaab / NCCPL, 28 Dec 2026",
-  day28Dec: "+$0.39M (FinHisaab only; KseAlert/SmartMoney still on 24 Dec)",
+  source: "FinHisaab / NCCPL, 29 Dec 2026",
+  day29Dec: "−$0.05M (KseAlert: −$48,232 incl. debt −$18,006; FinHisaab equity-only −$0.03M)",
+  day28Dec: "+$0.39M (FinHisaab; KseAlert confirms +$396,874)",
   day24Dec: "+$0.96M (KseAlert: +$962,494; FinHisaab: +$0.96M; BMA image: +$0.96M)",
   day23Dec: "−$1.32M (KseAlert: −$1,321,297; FinHisaab: −$1.31M)",
   day22Dec: "−$0.57M (KseAlert: −$574,178; FinHisaab: −$0.57M)",
@@ -626,9 +628,9 @@ export const FIPI_CUMULATIVE = {
   day2Dec: "+$0.45M (KseAlert: +$461,436)",
   dec1: "−$0.54M",
   nov30: "−$4.09M",
-  wtd7Dec: "+$0.39M",
-  mtd1To8Dec: "+$1.36M",
-  fytd1JulTo8Dec: "−$71.65M",
+  wtd7Dec: "+$0.36M",
+  mtd1To8Dec: "+$1.34M",
+  fytd1JulTo8Dec: "−$71.70M",
 };
 
 /** Longer cumulative context — AKD Securities flows sheet, 27 Nov 2026
@@ -803,4 +805,5 @@ export const TAPE_NOTES: string[] = [
   "23 Dec 2026 (web sources — no NCCPL file or BMA image in Drive yet; SmartMoney still on 22 Dec): FIPI −$1.32M (KseAlert −$1,321,297; FinHisaab −$1.31M) on total market volume $106.18M (FinHisaab). Foreign Corporates −$1.12M — selling every session 14–18 Dec and 21–23 Dec, eight straight — and Overseas Pakistanis turned seller too (−$0.20M after +$0.66M/+$0.64M). Foreign selling in E&P (−$0.86M) and Banks (−$0.49M); foreign buying only in Power (+$0.20M). Insurance absorbed it (+$1.15M), with Other Orgs +$0.41M and individuals +$0.29M; Banks/DFI −$0.54M, mutual funds −$0.07M equity (no SmartMoney debt split yet — strip debt when it lands). WTD (21–23 Dec) −$2.32M, MTD flat at +$0.01M, FYTD −$72.99M as reported — still no accumulation signal. KseAlert UIN (provisional): market 56.6% by volume (160.22M of 283.23M shares), 74.1% by value (PKR 14.16B of 19.11B), 505 symbols; MEBL 78.36%, HUBC 76.19%, LUCK 68.09%, FFC 65.52%, OGDC 58.77%, MARI 57.02%, SAZEW 56.04%, PSO 58.90%. Provisional MA4 (18, 21, 22 Dec NCCPL + 23 Dec KseAlert): MEBL 78.8, FFC 69.6, HUBC 69.3, LUCK 67.0 back above the 65% gate on proxy prints, OGDC 65.4 marginal proxy pass, MARI 60.3, SAZEW 59.0, PSO 53.7 below. Official MA4 stays on 22 Dec NCCPL; no verdict changed on proxy prints — the 21 Dec LUCK provisional flip (66.0) did not confirm (official 64.0). Sources: FinHisaab + KseAlert, 23 Dec 2026.",
   "24 Dec 2026 (official NCCPL UIN/NDM + BMA image in Drive; all four web sources on 24 Dec): FIPI +$0.96M (KseAlert +$962,494; FinHisaab +$0.96M) — first foreign net-buying day after three selling days, but it is Overseas Pakistanis (+$1.00M) doing the buying while Foreign Corporates still sold (−$0.03M, ninth straight selling session). Foreign buying in Banks (+$0.36M), Power (+$0.27M) and E&P (+$0.12M). Locally Companies sold −$2.12M and mutual funds −$1.01M equity (debt −$200.99M stripped; Banks/DFI debt +$198.94M vs equity −$0.06M — the classic phantom pair); insurance +$0.89M equity, individuals +$0.94M. WTD (21–24 Dec) −$1.36M, MTD +$0.97M, FYTD −$72.05M as reported (FinHisaab). Official UIN MA4 (21–24 Dec NCCPL): LUCK 68.5 clears the 65% gate (68% on 23 Dec, 79% on 24 Dec), MEBL 77.8, HUBC 69.8, FFC 67.2, SYS 66.2; OGDC 63.5 still below despite the provisional proxy pass, MARI 63.5, SAZEW 60.8, PSO 53.5. KSE-100 167,227 (−0.15%, BMA; PSX closing summary 167,226.66). Strategy 2027: BMA target 215,000 (+29%), AKD 254,500 (+50.5%, priced 18 Dec) — wide broker dispersion, targets stay non-binding; no verdict changed on broker views. Sources: NCCPL UIN/NDM files, BMA image, FinHisaab, KseAlert, SmartMoney, 24 Dec 2026.",
   "28 Dec 2026 (FinHisaab only — KseAlert FIPI/LIPI, SmartMoney and KseAlert UIN still on 24 Dec at the 29 Dec check; no new Drive files, no 28 Dec NCCPL file yet): FIPI +$0.39M on total market volume just $43.10M (vs $130.67M on 24 Dec) — a second straight foreign net-buying session, again overseas-led: Overseas Pakistanis +$0.61M vs Foreign Corporates −$0.22M, their tenth straight selling session. Foreign buying in Fertilizer (+$0.14M), Banks (+$0.13M) and Power (+$0.11M); foreign selling only in E&P (−$0.04M) and Other sectors (−$0.06M). Locally individuals bought +$0.90M, Other Orgs +$0.22M, brokers +$0.16M; Banks/DFI sold −$0.69M, Companies −$0.62M, mutual funds −$0.33M, insurance −$0.05M. WTD (28 Dec only) +$0.39M, MTD (1–28 Dec) +$1.36M (Overseas Pakistanis +$13.26M vs Foreign Corporates −$11.84M; individuals +$52.22M vs Banks/DFI −$31.25M, mutual funds −$19.86M, insurance −$12.97M), FYTD (1 Jul–28 Dec) −$71.65M as reported. No debt-column split available (SmartMoney lagging), so Banks/MF prints are quoted as FinHisaab reports them. Official UIN MA4 stays on 24 Dec NCCPL; no verdict changed — thin-volume, overseas-led buying against Foreign Corps selling is still not an accumulation signal. Source: FinHisaab, 28 Dec 2026.",
+  "29 Dec 2026 (FinHisaab + KseAlert; SmartMoney still on 24 Dec; no new Drive files): FIPI −$0.05M headline (KseAlert −$48,232 incl. debt market −$18,006; FinHisaab equity-only −$0.03M) on total market volume $41.18M — another thin session, ending two foreign net-buying days. Overseas Pakistanis +$0.42M vs Foreign Corporates −$0.45M, their eleventh straight selling session (14–18, 21–24, 28–29 Dec). Foreign buying in Other sectors (+$0.25M), Power (+$0.20M) and OMC (+$0.07M); foreign selling in Banks (−$0.15M), Cement (−$0.14M), Tech (−$0.13M) and E&P (−$0.10M). Local equity: individuals +$1.12M, mutual funds +$0.51M, brokers +$0.43M bought; Banks/DFI −$1.52M and Companies −$0.79M sold. KseAlert's investor table folds in a ~$37–39M debt rotation (Banks/DFI +$35.80M, mutual funds −$38.04M headline) — strip it, equity nets above are FinHisaab's. WTD (28–29 Dec) +$0.36M, MTD (1–29 Dec) +$1.34M (Overseas Pakistanis +$13.68M vs Foreign Corporates −$12.29M; individuals +$53.35M vs Banks/DFI −$32.77M, mutual funds −$19.35M), FYTD (1 Jul–29 Dec) −$71.70M as reported. KseAlert UIN 29 Dec (provisional, top-30-by-value): market 61.9% by volume (216.89M of 350.60M shares), 84.9% by value (PKR 24.33B of 28.65B), 521 symbols, vs 58.4% by volume on 28 Dec; MARI 83.01%, SYS 80.62%, HUBC 73.43%, MEBL 72.21%, FFC 71.17%, LUCK 65.75%, OGDC 58.96%, SAZEW 58.26%, PSO 53.09%. No 28 Dec per-name UIN print, so no like-for-like provisional MA4; official MA4 stays on 24 Dec NCCPL. No verdict changed — overseas-led, thin-volume flow against eleven straight Foreign Corps selling sessions is not an accumulation signal. Sources: FinHisaab + KseAlert, 29 Dec 2026.",
 ];
