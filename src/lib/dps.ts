@@ -466,7 +466,7 @@ export async function getMarketWatch(kind: MarketKind = "regular"): Promise<Mark
     return out;
   } catch (err) {
     if (err instanceof DpsRateLimited) throw err;
-    // Fallback: PSX Lens quotes for the 30 researched tickers only.
+    // Fallback: PSX Lens quotes for the 39 researched tickers only.
     try {
       const quotes = await fetchLiveQuotes(TICKERS.map((t) => t.symbol));
       const rows: DpsMarketRow[] = quotes
@@ -493,7 +493,7 @@ export async function getMarketWatch(kind: MarketKind = "regular"): Promise<Mark
           rows,
           source: "psx-lens",
           fetchedAt,
-          note: "DPS unreachable — showing delayed PSX Lens quotes for the 30 researched tickers only.",
+          note: "DPS unreachable — showing delayed PSX Lens quotes for the 39 researched tickers only.",
         };
         cacheSet(key, 60_000, out);
         return out;

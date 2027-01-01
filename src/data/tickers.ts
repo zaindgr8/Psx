@@ -1,4 +1,7 @@
-// PSX Copilot — ticker universe (30 names from the learned system).
+// PSX Copilot — ticker universe (39 researched names: 30 from the learned
+// system + batch 2 added 1 Jan 2027 at Zain's approval of Mehwish's
+// 30 Dec comment — UBL, NBP, MCB, HBL, ENGROH, DGKC, MLCF, PPL, TRG;
+// evidence in ~/workspace/trading/batch2-research-2027-01-01.md).
 // Source: ~/workspace/trading/psx-trading-system.md and
 // ~/workspace/trading/pasted-6-tab-csv.txt (authoritative pasted version:
 // core 60-70% / satellite 30-40%, ROE > 20% for compounders).
@@ -223,6 +226,176 @@ export const TICKERS: Ticker[] = [
       kill("Earnings quality", "pass", "No one-off-driven earnings flag in the system notes."),
       kill("Free float 15-90%", "pass", "No extreme float flag in the system notes."),
       kill("Market-cap sanity", "pass", "No market-cap math flag in the system notes."),
+    ],
+  },
+
+
+  // ---- Batch 2 (1 Jan 2027) — banks. Conventional banks are non-Shariah;
+  // kill-switch uses bank metrics (CAR, infection, coverage) in place of
+  // industrial ICR/OCF, disclosed per check. Prices 31 Dec 2026 close. ----
+  {
+    symbol: "UBL", name: "United Bank Limited", sector: "Commercial Banking", group: "blue-chip",
+    sleeve: "satellite", verdict: "Monitor", classification: "Event-driven value watch",
+    score: 64,
+    thesis: "Cheapest big bank after a ~29% December fall: Rs 301.28, P/B 1.42-1.49x, ROE 27.8-31.5%, P/E 5.2x, DPS TTM Rs 32 (10.6% yield), float 35% (31 Dec 2026). Numbers alone are a core candidate — the unresolved FinCEN proposal is why it is Monitor, not Accumulate.",
+    risks: ["FinCEN Section 311 proposal on 7 UAE branches only (Pakistan excluded), published 4 Dec 2026, comments to 4 Jan 2027, not final; UAE = 30% of advances / 20% of equity / 17% of CY25 profit", "9M earnings quality: securities gains Rs 47.9bn vs Rs 9.05bn, opex +50.5%", "Non-Shariah (conventional bank)"],
+    valuationMetric: "P/B ratio + ROE (5-year average)",
+    entryIdea: "No entry until the FinCEN final determination; then re-score. The system does not buy unresolved regulatory stories.",
+    analystNote: "AKD Under Review (3 Dec 2026 FinCEN note); AHL Under Review (Strategy 2027, 8 Dec). Official UIN MA4 61.2 (24/28/29/30 Dec NCCPL) — below the 65% gate. CAR 18.71%, CET1 15.61%, NPL ~6.5% (Sep 2026 filings).",
+    killSwitch: [
+      kill("Auditor opinion", "pass", "Unqualified 2025 opinion (EY Ford Rhodes)."),
+      kill("Interest coverage / debt", "watch", "Bank metric: CAR 18.71% falling; FinCEN compliance risk is the binding constraint."),
+      kill("Operating cash flow", "watch", "Bank-adapted check: deposit/earnings quality watch, securities-gain heavy 9M."),
+      kill("Earnings quality", "watch", "9M securities gains Rs 47.9bn vs Rs 9.05bn a year earlier."),
+      kill("Free float 15-90%", "pass", "Float ~35% (31 Dec 2026)."),
+      kill("Market-cap sanity", "pass", "Mcap ~Rs 754bn at Rs 301.28 (31 Dec 2026)."),
+    ],
+  },
+  {
+    symbol: "NBP", name: "National Bank of Pakistan", sector: "Commercial Banking", group: "blue-chip",
+    sleeve: "satellite", verdict: "Accumulate", classification: "Deep-value income",
+    score: 70,
+    thesis: "0.7x book with a 13-14% forward yield and 21% CAR: Rs 172.40, P/B 0.68-0.77x, ROE 13.8-17.0%, P/E 5.38x, float 24% (31 Dec 2026). The discount prices in state control and the pension case. ROE below 20% keeps it satellite, not core.",
+    risks: ["Pension case: FCC dismissed appeal 16 Sep 2026; Rs 57.5bn provisioned, AHL scenarios +Rs 5-20bn", "Trailing 20.3% yield is one-off (Rs 35 final on record CY25); no CY26 dividend yet, 9M PAT -26.1%", "Infection 14.7% (worst of the big banks), coverage ~112%; ~76% state-held; non-Shariah"],
+    valuationMetric: "P/B ratio + ROE (5-year average)",
+    entryIdea: "Accumulate pullbacks as satellite income; reinvest dividends. Core only if ROE >20% sustained — not forecast.",
+    analystNote: "AHL top pick, Banks Overweight, TP Rs 225, DPS Rs 23/25 CY26E/27F (Strategy 2027, 8 Dec). Official UIN MA4 66.8 (24/28/29/30 Dec NCCPL) — above the 65% gate. CAR 21.12% (Sep-26 filing).",
+    killSwitch: [
+      kill("Auditor opinion", "pass", "Unqualified 2025 opinion (A.F. Ferguson + BDO joint)."),
+      kill("Interest coverage / debt", "watch", "Bank metric: infection 14.7% worst of four, coverage ~112% cushions; CAR 21.12%."),
+      kill("Operating cash flow", "watch", "Bank-adapted: deposits -9.4% vs Dec-25, borrowings +72.3%."),
+      kill("Earnings quality", "watch", "CY25 PAT +227% is low-base; 9M aided by Rs 6.03bn reversal."),
+      kill("Free float 15-90%", "pass", "Float ~24% — inside the band, below the 25-45% ideal."),
+      kill("Market-cap sanity", "pass", "Mcap ~Rs 367bn at Rs 172.40 (31 Dec 2026)."),
+    ],
+  },
+  {
+    symbol: "MCB", name: "MCB Bank", sector: "Commercial Banking", group: "blue-chip",
+    sleeve: "core", verdict: "Accumulate", classification: "Income compounder (premium-priced)",
+    score: 75,
+    thesis: "Best cost discipline of the big banks (38.6% CIR) plus a Rs 9/quarter dividend metronome: Rs 391.21, P/B 1.38x, P/E 8.50x, DPS TTM Rs 36 (9.2% yield), float 35% (31 Dec 2026). The only batch-2 bank fit to sit beside MEBL in core — entry price does the work at 1.38x book.",
+    risks: ["Premium multiple (P/E 8.50x vs 6.28 sector median) + two flat earnings years", "ROE definitions straddle the 20% bar (17.4-18.7% trailing vs 22.21% bank-reported 9M annualised)", "Non-Shariah (conventional bank); thin daily volume — ADTV cap binds sizing"],
+    valuationMetric: "P/B ratio + ROE (5-year average)",
+    entryIdea: "Core accumulate on pullbacks toward ~1.2x book, not chasing 1.38x; reinvest the quarterly dividend. Return is income, not re-rating.",
+    analystNote: "BMA top dividend pick TP 441 (24 Dec); AHL Buy TP 431 (8 Dec); AKD Buy TP 489 (24 Dec). Official UIN MA4 86.5 (24/28/29/30 Dec NCCPL) — well above the 65% gate, on thin volume (67k-296k shares/day). CAR 18.99%, infection 5.99%, coverage 93.53% (22 Oct 2026 filing).",
+    killSwitch: [
+      kill("Auditor opinion", "pass", "Unqualified 2025 opinion (A.F. Ferguson)."),
+      kill("Interest coverage / debt", "pass", "Bank metric: CAR 18.99%, CET1 14.80%, infection 5.99%, coverage 93.53%."),
+      kill("Operating cash flow", "pass", "Bank-adapted: fee income +26% YoY, core-driven earnings."),
+      kill("Earnings quality", "pass", "No one-off-driven earnings flag; DPS Rs 36 in CY24, CY25 and TTM."),
+      kill("Free float 15-90%", "pass", "Float ~35% (31 Dec 2026)."),
+      kill("Market-cap sanity", "pass", "Mcap Rs 463.6bn at Rs 391.21 (31 Dec 2026)."),
+    ],
+  },
+  {
+    symbol: "HBL", name: "Habib Bank Limited", sector: "Commercial Banking", group: "blue-chip",
+    sleeve: "satellite", verdict: "Accumulate", classification: "Value re-rating play",
+    score: 72,
+    thesis: "0.84x book, 8.4% yield, CA mix 40.2%: Rs 285.96, P/B 0.84x, ROE 14.4-14.9%, P/E 6.28x, DPS TTM Rs 24, float 40% (31 Dec 2026). A ~57% cost-income ratio is why it is cheap. Satellite until ROE proves >20%.",
+    risks: ["Thinnest capital buffer: CAR 16.09% (from 18.32%), CET1 12.15%; Rs 6bn gap to new minimum capital requirement (BMA)", "CIR 57-58% vs MCB/UBL ~38%", "Non-Shariah (conventional bank)"],
+    valuationMetric: "P/B ratio + ROE (5-year average)",
+    entryIdea: "Accumulate pullbacks, satellite-sized; promote to core after 2 years of ROE >20% on one definition.",
+    analystNote: "BMA top capital-gain pick TP 406 (24 Dec); AHL Buy TP 343 (8 Dec); AKD Buy TP 439 (24 Dec) — TP dispersion = size for uncertainty. Official UIN MA4 54.5 (24/28/29/30 Dec NCCPL) — below the 65% gate.",
+    killSwitch: [
+      kill("Auditor opinion", "pass", "Unqualified 2025 opinion (KPMG Taseer Hadi)."),
+      kill("Interest coverage / debt", "watch", "Bank metric: CAR 16.09% lowest/falling, above the 13% minimum."),
+      kill("Operating cash flow", "watch", "Bank-adapted: deposits Rs 5.89trn; fixed-portfolio revaluation losses in CY26 (AKD 24 Dec)."),
+      kill("Earnings quality", "pass", "9M PAT Rs 54.0bn +5.4%, Q3 +15.7% — no one-off flag."),
+      kill("Free float 15-90%", "pass", "Float ~40% (31 Dec 2026)."),
+      kill("Market-cap sanity", "pass", "Mcap Rs 419.5bn at Rs 285.96 (31 Dec 2026)."),
+    ],
+  },
+
+
+  // ---- Batch 2 (1 Jan 2027) — holding / cement / E&P / tech holding ----
+  {
+    symbol: "ENGROH", name: "Engro Holdings", sector: "Holding Company", group: "blue-chip",
+    sleeve: "core", verdict: "Accumulate", classification: "Holding-company SOTP",
+    score: 73,
+    thesis: "Diversified cash compounder via 100% of Engro Corp: 56.2% EFERT, Thar power/mining, ~15,000 towers, LNG/Vopak terminals, dairy associate. Rs 303.84 (31 Dec 2026), mcap PKR 354.9bn, float 75%, Shariah-compliant KMI-30. Core owners' profit +35.8% YoY in 9MCY26 once CY25 one-offs are stripped; AHL SOTP TP Rs 387 is a 21.5% discount at the close.",
+    risks: ["Power/circular debt is 44.9% of owners' profit — tariff or payment-delay shock hits the largest earner", "No cash dividend CY25/CY26 — buybacks instead, second buyback held as treasury shares (can be re-sold)", "Price +28% in CY26 near the 52-week high Rs 314.89; SOTP discount disputed (independent range Rs 267-340)"],
+    valuationMetric: "Sum-of-the-parts with holding discount (never standalone P/E — PSX 38.8x is unconsolidated)",
+    entryIdea: "Accumulate pullbacks that widen the SOTP discount, not chasing near the high; official UIN MA4 68.5 (24/28/29/30 Dec NCCPL) passes the gate.",
+    analystNote: "AHL top pick, SOTP TP Rs 387 Dec-27, +33% total return (Strategy 2027, 8 Dec). BMA Strategy 2027 does not list ENGROH in top picks (24 Dec). Consolidated P/E AHL 8.9x CY26E / 6.7x CY27F; ROE 22.32% TTM flattered by one-offs, annualised 9M 18.0% is the cleaner read.",
+    killSwitch: [
+      kill("Auditor opinion", "watch", "A.F. Ferguson; no qualification/resignation found, but CY25 opinion wording not read in full and 2025-26 restatements ongoing."),
+      kill("Interest coverage / debt", "watch", "Consolidated D/E 1.20x, ICR 2.73x TTM — cautious band, above the 1.5x reject line; debt sits in operating subs, ENGROH standalone has no debt."),
+      kill("Operating cash flow", "pass", "Group OCF PKR 98.9bn CY25, PKR 94.28bn TTM to Sep 2026; no multi-year negative OCF."),
+      kill("Earnings quality", "watch", "CY25 EPS dominated by impairment reversal (46.20 reported vs 24.13 ex-one-off); core trend is the usable signal."),
+      kill("Free float 15-90%", "pass", "Float 75.00% (PSX DPS, 31 Dec 2026) — inside the band, above the 25-45% ideal."),
+      kill("Market-cap sanity", "pass", "PKR 354.9bn mcap vs AHL discounted SOTP PKR 457.7bn; listed stakes alone ~2/3 of price."),
+    ],
+  },
+  {
+    symbol: "DGKC", name: "D.G. Khan Cement", sector: "Cement", group: "blue-chip",
+    sleeve: "satellite", verdict: "Trade", classification: "Cyclical value + SOTP investments",
+    score: 67,
+    thesis: "Cheap on every cement multiple with a real recovery: Rs 191.70 (31 Dec 2026), EV/EBITDA 4.6-4.72x, P/E 7.2-7.3x, P/B 0.68x, float 50%, Shariah KMI-30. Biggest power-tariff winner (+Rs 1.7/sh if USc9/kWh notified, AKD 29 Dec). ROE ~9.6-10.7% is why it is a Trade, not an Accumulate — cheap assets, mediocre returns, cyclical earnings.",
+    risks: ["Mid-to-late recovery earnings (EPS -8.30 FY23 to Rs 26.98 FY26) — inverted-P/E discipline applies", "Debt-funded diversification: Rafhan Maize ~USD 101mn loan; two 11,000 tpd lines contemplated vs PKR 84.0bn mcap", "Dividend halved to Rs 1.00 (0.52% yield); stock in a CY26 downtrend"],
+    valuationMetric: "EV / EBITDA + SOTP (inverted P/E cycle check)",
+    entryIdea: "Satellite trade only, tranches on weakness while EV/EBITDA <5x and ICR >5x — official UIN MA4 53.2 (24/28/29/30 Dec NCCPL) is below the 65% gate, so no entry until tape confirms.",
+    analystNote: "AHL top pick SOTP TP Rs 242 Dec-27 (8 Dec); AKD BUY TP Rs 389 (29 Dec) is an outlier vs AHL. BMA cement picks are CHCC/FCCL, not DGKC (24 Dec).",
+    killSwitch: [
+      kill("Auditor opinion", "watch", "KPMG Taseer Hadi (renamed Taseer Hadi Khalid 1 Nov 2026 — name change, not auditor change); FY25 unmodified, FY26 wording not directly verified."),
+      kill("Interest coverage / debt", "pass", "ICR 6.80-8.4x, D/E 0.36x — pass today; borrowings jumped for Rafhan, re-check quarterly."),
+      kill("Operating cash flow", "pass", "Consolidated OCF PKR 15.73bn FY26 (+47.8%), above PAT; 1QFY27 OCF 1.74x net profit."),
+      kill("Earnings quality", "watch", "FY26 growth driven materially by finance-cost collapse; other income + associate = 46.4% of 1QFY27 pre-tax profit."),
+      kill("Free float 15-90%", "pass", "Float 50.00% (PSX DPS, 31 Dec 2026)."),
+      kill("Market-cap sanity", "pass", "PKR 84.0bn mcap vs AHL SOTP ~PKR 106bn implied; capacity math industry-sane."),
+    ],
+  },
+  {
+    symbol: "MLCF", name: "Maple Leaf Cement", sector: "Cement", group: "blue-chip",
+    sleeve: "satellite", verdict: "Monitor", classification: "Consolidation cyclical, leverage watch",
+    score: 63,
+    thesis: "Good cement assets, questionable price paid: #3 producer post-Pioneer (capacity ~13.13mn tons), gross margin 37.1%, group EPS Rs 11.34 FY26, Rs 99.09 (31 Dec 2026), EV/EBITDA ~4.8-5.24x, float 45%. Pioneer bought at 105.57% above the 28-day average with PKR 36.6bn provisional goodwill — the system monitors that combination, it does not chase it.",
+    risks: ["Loan covenants breached at 30 Jun 2026, lender waivers granted — caps the verdict at Monitor until a clean covenant period", "Loans PKR 80.3bn, net debt 76.5% of equity; no dividend since FY19, none forecast", "Capital allocation keeps spending: hospital USD 100-110mn, cleared to buy up to 29.9% of Faysal Bank; merger still before Lahore High Court"],
+    valuationMetric: "EV / EBITDA + SOTP (consolidated EPS only — standalone misleads post-Pioneer)",
+    entryIdea: "No paper entry yet. Upgrade to Trade only after merger sanctioned, a clean covenant period with falling net debt/equity, no Faysal stake increase, and UIN MA4 >=65% (official MA4 51.8, 24/28/29/30 Dec NCCPL — below gate).",
+    analystNote: "AHL top pick TP Rs 131 (8 Dec); AKD BUY TP Rs 157 (29 Dec); broker consensus uniformly bullish — in this system a reason for more kill-switch discipline, not less. BMA cement picks CHCC/FCCL instead.",
+    killSwitch: [
+      kill("Auditor opinion", "watch", "A.F. Ferguson; no qualification/resignation found, FY26 wording not directly verified; covenant-breach disclosure is transparent, the breach itself negative."),
+      kill("Interest coverage / debt", "watch", "ICR 4.0-5.4x, D/E 0.82-0.93x — under the 1x bar with no headroom; covenant breach + waivers is the binding watch item."),
+      kill("Operating cash flow", "pass", "Consolidated OCF PKR 17.7-17.8bn FY26; FY22-26 FCF PKR 37.2bn vs profit PKR 40.6bn — cash-backed."),
+      kill("Earnings quality", "watch", "Agritech equity-method swings unexplained; PKR 36.6bn provisional goodwill impairment overhang."),
+      kill("Free float 15-90%", "pass", "Float 45.00% (PSX DPS, 31 Dec 2026) — top of ideal band."),
+      kill("Market-cap sanity", "pass", "PKR 103.8bn mcap vs AHL SOTP PKR 137.1bn; post-merger share count +13% must be used in per-share math."),
+    ],
+  },
+  {
+    symbol: "PPL", name: "Pakistan Petroleum", sector: "Oil & Gas Exploration", group: "blue-chip",
+    sleeve: "core", verdict: "Monitor", classification: "Deep value / circular-debt cash-conversion",
+    score: 74,
+    thesis: "Second E&P major priced as if receivables will never be paid, while collections, production and payout improve: Rs 197.09 (31 Dec 2026, near 52-week low 186.90), P/E ~5.2x, mcap ~Rs 536.3bn, float ~24.6%. Fundamentals argue Accumulate below OGDC's 78 — capped at Monitor because the FY26 auditor opinion wording could not be verified word-for-word. ROE ~11-13.5% is below the compounder bar: deep value, not compounder.",
+    risks: ["Circular-debt receivables ~Rs 622bn, larger than market cap; ECL-exemption expiry", "Reko Diq slowed after Balochistan incidents; Phase-I commitment raised to US$715mn", "State control ~74.86%; mature-field decline (Sui -8% FY26)"],
+    valuationMetric: "P/E & dividend yield + reserve-based DCF/NAV proxy (broker TPs Rs 257-265)",
+    entryIdea: "Deep-value accumulation only after (a) auditor opinion page verified clean and (b) tape gate passes — official UIN MA4 51.5 (24/28/29/30 Dec NCCPL) is below the 65% gate. Buy circular-debt-headline panics toward the 52-week low.",
+    analystNote: "AHL Buy TP Rs 257.2 (8 Dec); BMA top pick TP Rs 265 (24 Dec); AKD top pick Buy (24 Dec). All three houses constructive — none is evidence under the system by itself.",
+    killSwitch: [
+      kill("Auditor opinion", "watch", "KPMG Taseer Hadi; FY26 statements adopted unanimously 27 Oct 2026, re-appointed FY27, no adverse flag found — but opinion text not retrieved, so unverified. This gap caps the verdict at Monitor."),
+      kill("Interest coverage / debt", "pass", "Debt ~Rs 2.5bn vs equity Rs 777.8bn (Jun 2026); debt/assets far below the 37% reject line."),
+      kill("Operating cash flow", "pass", "OCF strongly positive FY26 and 1QFY27, above PAT in 1QFY27; watch item is the receivables stock, not the flow."),
+      kill("Earnings quality", "watch", "FY26 growth tax-led, margins compressed; 1QFY27 core-led. Do not annualise FY26 PAT growth."),
+      kill("Free float 15-90%", "pass", "Float 24.6-25% (Dec 2026) — inside the band, below ideal."),
+      kill("Market-cap sanity", "pass", "Rs 536bn cap on 2,721mn shares; broker TPs imply Rs ~700-965bn — coherent for the asset base."),
+    ],
+  },
+  {
+    symbol: "TRG", name: "TRG Pakistan", sector: "Technology Holding", group: "blue-chip",
+    sleeve: "satellite", verdict: "Avoid", classification: "Governance-trapped holding company",
+    score: 34,
+    thesis: "A real underlying asset (Ibex/Afiniti via Bermuda TRGIL) minorities cannot reach: six employees, one asset, voting capped at 45.3% despite 68.8% of TRGIL shares, no dividend since FY22, Rs 54.15 ~0.98x unadjusted book — no discount for the court overhang. Not Strict Avoid: no fraud finding, no interest-bearing debt, Ibex franchise healthy. Avoid until governance is implemented away, not merely ruled on.",
+    risks: ["Auditor emphasis of matter on Greentree treasury-share judgment; FY22-FY26 accounts never adopted at an AGM, board elections court-blocked", "Earnings are pure equity-accounted mark-to-market; listed-level cash conversion effectively nil", "Treasury-share implementation overhang (~52.9mn excess shares vs 8.2mn traded 22 Dec); Afiniti value opaque post-restructuring"],
+    valuationMetric: "SOTP at a holding discount to adjusted book — only after restated book is published",
+    entryIdea: "None under this system today. Re-underwrite only after board election held, treasury shares recorded, backlog accounts adopted, and a credible cash-return mechanism exists. Official UIN MA4 62.5 (24/28/29/30 Dec NCCPL) is below gate in any case.",
+    analystNote: "No broker recommendation in AHL/BMA/AKD Strategy 2027 files — absence of coverage noted, not filled.",
+    killSwitch: [
+      kill("Auditor opinion", "fail", "Emphasis of matter (Greentree treasury-share judgment), no management adjustment; FY22-FY26 accounts unadopted."),
+      kill("Interest coverage / debt", "pass", "No interest-bearing debt — but also no operating earnings; expenses funded by the associate."),
+      kill("Operating cash flow", "fail", "OCF Rs 1.60mn FY26 via related-party payables; the listed company cannot fund itself."),
+      kill("Earnings quality", "fail", "Profit/loss entirely mark-to-market of TRGIL plus deferred-tax/FX — textbook revaluation-driven reject."),
+      kill("Free float 15-90%", "pass", "Float 65.0% pre-implementation (31 Dec 2026); will change when treasury shares are recorded."),
+      kill("Market-cap sanity", "pass", "Rs 29.5bn cap vs Rs 27.6-30.2bn reported equity — question is whether book survives implementation (-Rs 7.94bn estimated, unbooked)."),
     ],
   },
 

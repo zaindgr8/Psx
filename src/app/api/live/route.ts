@@ -8,7 +8,7 @@ import { TICKERS } from "@/data/tickers";
 
 /**
  * GET /api/live?symbols=OGDC,LUCK,PIBTL
- * No `symbols` param = all 30 system tickers.
+ * No `symbols` param = all 39 system tickers.
  * Response: { fetchedAt, source, delayed, quotes[], indices[] }.
  * Every quote carries its own exchange timestamp. A failed symbol is
  * returned as status "unavailable" — never invented. The client falls back

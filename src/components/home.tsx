@@ -136,7 +136,7 @@ export function HomeContent() {
       {/* How it works — 3 steps, plain language. */}
       <div className="grid gap-6 sm:grid-cols-3">
         {[
-          ["1", "Pick a ticker", "Search OGDC, PIBTL or any of the 30 researched names — blue chips and the penny vault."],
+          ["1", "Pick a ticker", "Search OGDC, PIBTL or any of the 39 researched names — blue chips and the penny vault."],
           ["2", "Read the verdict", "A 0–100 app-derived score, the kill-switch audit, and what would have to change for the verdict to change."],
           ["3", "Check the tape", "See real NCCPL settlement before you act — then test the same rules with PKR 1M of paper money."],
         ].map(([n, title, body]) => (
@@ -168,7 +168,7 @@ export function HomeContent() {
       <section aria-label="Start analysing" className="rounded-2xl border border-stone-200/80 bg-stone-50 p-6 text-center sm:p-10">
         <h2 className="font-display text-3xl font-medium sm:text-4xl">Stop guessing. Start with one ticker</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-stone-600">
-          Pick any of the 30 researched stocks and see the verdict, the score and the exact reasons — free, in under a minute.
+          Pick any of the 39 researched stocks and see the verdict, the score and the exact reasons — free, in under a minute.
         </p>
         <a
           href="/analyser"

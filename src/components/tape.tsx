@@ -133,7 +133,7 @@ export function TapeSection() {
       <h4 className="mt-5 font-medium">KseAlert — 2 Dec 2026 UIN % (top-30-by-value only)</h4>
       <p className="text-xs text-zinc-500">
         KseAlert covers these 9 tickers on 2 Dec 2026 and publishes no market total for that day. EFERT is not one of
-        the app&apos;s 30 tickers; it is shown because KseAlert covers it.
+        the app&apos;s 39 tickers; it is shown because KseAlert covers it.
       </p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
@@ -160,7 +160,7 @@ export function TapeSection() {
       <p className="text-xs text-zinc-500">
         The 3 Dec NCCPL file has now landed, and KseAlert matched it within 0.5pp on all 10 shared tickers. Notable
         moves vs 2 Dec: HUBC 74.16 → 89.26, MEBL 63.95 → 79.40, MARI 63.40 → 43.78. EFERT is not one of the app&apos;s
-        30 tickers; it is shown because KseAlert covers it.
+        39 tickers; it is shown because KseAlert covers it.
       </p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
@@ -187,7 +187,7 @@ export function TapeSection() {
       <p className="text-xs text-zinc-500">
         The 4 Dec NCCPL file has now landed, and KseAlert matched it within 0.5pp on all 11 shared tickers.
         Notable moves vs 3 Dec: MARI 43.78 → 75.22, SYS 52.93 → 69.28, HUBC 89.26 → 71.45, PSO 64.22 → 54.87.
-        EFERT is not one of the app&apos;s 30 tickers; it is shown because KseAlert covers it.
+        EFERT is not one of the app&apos;s 39 tickers; it is shown because KseAlert covers it.
       </p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">
@@ -242,7 +242,7 @@ export function TapeSection() {
       <p className="text-xs text-zinc-500">
         No 11 Dec NCCPL file in the Drive folder yet — KseAlert matched NCCPL within 0.5pp on 2, 3, 8, 9 and 10 Dec,
         so this is the next-day read until the file lands. Provisional MA4 (8–10 Dec NCCPL + 11 Dec KseAlert):
-        OGDC 66.8 back above the 65% gate, LUCK 63.8 back below it. EFERT is not one of the app&apos;s 30 tickers.
+        OGDC 66.8 back above the 65% gate, LUCK 63.8 back below it. EFERT is not one of the app&apos;s 39 tickers.
       </p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[420px] text-sm">

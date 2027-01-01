@@ -27,7 +27,7 @@ export const FEATURES: FeatureDef[] = [
   {
     icon: Search,
     title: "30-ticker analyser",
-    body: "Pick any of 30 researched stocks — 15 blue chips and 15 penny names. You get a verdict (Accumulate, Trade, Monitor, Avoid), a 0–100 score, the thesis in plain words, the risks, and the entry idea.",
+    body: "Pick any of 39 researched stocks — 24 blue chips and 15 penny names. You get a verdict (Accumulate, Trade, Monitor, Avoid), a 0–100 score, the thesis in plain words, the risks, and the entry idea.",
     href: "/analyser",
     linkLabel: "Open the analyser",
     wide: true,

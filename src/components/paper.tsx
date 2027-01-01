@@ -121,7 +121,7 @@ export function PaperTradingSection({ liveMap, liveReady }: { liveMap: Map<strin
       )}
 
       <div>
-        <p className="font-medium">Signal scanner — all 30 names {liveReady ? "(live price direction available)" : "(live quotes unavailable — buys blocked until they load)"}</p>
+        <p className="font-medium">Signal scanner — all 39 names {liveReady ? "(live price direction available)" : "(live quotes unavailable — buys blocked until they load)"}</p>
         <div className="mt-2 grid gap-2 md:grid-cols-2">
           {scan.map(({ t, uin, uinLatestDay, decision, ok }) => {
             const live = liveMap.get(t.symbol);

@@ -98,7 +98,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
   }, [query, filter]);
 
   // Unresearched matches from the full DPS universe (search only; the
-  // 30 researched tickers keep their verdicts — nothing is invented here).
+  // 39 researched tickers keep their verdicts — nothing is invented here).
   const unresearchedMatches = useMemo(() => {
     const q = query.trim().toUpperCase();
     if (!q) return [];
@@ -214,7 +214,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ticker or company — 30 researched, plus the full 1,076-symbol DPS universe"
+            placeholder="Search ticker or company — 39 researched, plus the full 1,076-symbol DPS universe"
             aria-label="Search ticker or company"
             className="min-h-12 w-full rounded-lg border border-stone-300 bg-stone-50 py-3 pl-10 pr-4 text-base outline-none focus:border-emerald-700 focus:bg-stone-50 sm:text-sm"
           />
@@ -248,7 +248,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
           </button>
         ))}
         <span className="self-center text-xs text-stone-500">
-          {researchedMatches.length} of 30 researched tickers
+          {researchedMatches.length} of 39 researched tickers
           {query ? ` matching “${query.trim()}”` : ""}
           {unresearchedMatches.length > 0 && ` · + ${unresearchedMatches.length} unresearched symbols`}
         </span>
@@ -418,7 +418,7 @@ export function Analyser({ liveMap }: { liveMap: Map<string, LiveQuote> }) {
           {chartCard}
 
           <div className="mt-4">
-            <h4 className="font-medium">All 30 tickers</h4>
+            <h4 className="font-medium">All 39 tickers</h4>
             <p className="text-xs text-stone-500">Tap any ticker to open its full report. The list follows your search and filters above.</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {researchedMatches.map((t) => (
@@ -466,7 +466,7 @@ export function AnalyserRoute() {
         id="analyser"
         kicker="Step 1 · Analyser"
         title="Ticker analyser"
-        sub="30 researched tickers with the full verdict, score, kill-switch audit and entry idea — plus live data for every KSE-100 constituent and the full 1,076-symbol DPS universe. Unresearched tickers show live data only, never an invented verdict."
+        sub="39 researched tickers with the full verdict, score, kill-switch audit and entry idea — plus live data for every KSE-100 constituent and the full 1,076-symbol DPS universe. Unresearched tickers show live data only, never an invented verdict."
       >
         <Analyser liveMap={liveMap} />
       </Section>

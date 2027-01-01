@@ -90,7 +90,7 @@ export function Sectors() {
           </h3>
           <p className="mt-1 text-sm text-stone-600">
             Index weight (IDX WTG %) and index points (IDX POINT) from the PSX Data Portal. Tap a symbol to open its
-            analyser view — constituents outside the 30 researched tickers show live data only, no verdict.
+            analyser view — constituents outside the 39 researched tickers show live data only, no verdict.
           </p>
           {sortedConstituents.length === 0 ? (
             <p className="mt-3 text-sm text-stone-500">Constituents unavailable in this snapshot (DPS unreachable — headline only). Try again later.</p>
